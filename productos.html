@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Productos por Género</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+ <style>
+   
+    #mensaje-vacio {
+      font-size: 1rem;
+      color: white;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    #total-carrito {
+      font-size: 1.1rem;
+      text-align: center;
+      padding: 10px 0;
+      border-top: 1px solid #00ffff;
+      margin-top: 10px;
+      color: white;
+    }
+    #fondo-oscuro {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(2px);
+    z-index: 5;
+    display: none;
+}
+
+#productos, #carrito-panel, #titulo-genero, #categorias, #carrito-icono, #btn-volver {
+  position: relative;
+  z-index: 10;
+}
+
+ #carrito-icono {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background-color: transparent;
+      border: none;
+      z-index: 999;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #carrito-icono img {
+      width: 30px;
+      height: 30px;
+    }
+
+    #contador-carrito {
+      margin-left: 6px;
+      font-weight: bold;
+      color: white;
+      background-color: red;
+      padding: 2px 6px;
+      border-radius: 50%;
+      font-size: 0.8rem;
+      box-shadow: 0 0 5px red;
+    }
+
+    #carrito-panel {
+      position: fixed;
+      top: 80px;
+      right: 20px;
+      width: 300px;
+      background-color: rgba(0,0,0,0.85);
+      border: 2px solid #00ffff;
+      border-radius: 8px;
+      padding: 10px;
+      z-index: 10;
+      color: white;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+/*#carrito-icono {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background-color: transparent;
+  border: none;
+  z-index: 999;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#carrito-icono img {
+  width: 30px;
+  height: 30px;
+}
+
+#contador-carrito {
+  margin-left: 6px;
+  font-weight: bold;
+  color: white;
+  background-color: red;
+  padding: 2px 6px;
+  border-radius: 50%;
+  font-size: 0.8rem;
+  box-shadow: 0 0 5px red;
+}
+#carrito-panel {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  width: 300px;
+  background-color: rgba(0,0,0,0.85);
+  border: 2px solid #00ffff;
+  border-radius: 8px;
+  padding: 10px;
+  z-index: 10;
+  color: white;
+  font-family: 'Montserrat', sans-serif;
+}*/
+  </style>
+ 
+</head>
+<body id="cuerpo">
+  <div id="fondo-oscuro"></div>
+  
+
+  <button id="btn-volver" onclick="window.location.href='index.html'">← Volver al inicio</button>
+  <h1 id="titulo-genero"></h1>
+  <div id="categorias"></div>
+  <div id="productos"></div>
+  <div id="contenedor-carrito"></div>
+
+  <div id="carrito-icono" onclick="toggleCarrito()">
+    <img src="img/carritoicon.png" alt="carrito" />
+    <span id="contador-carrito">(0)</span>
+  </div>
+
+  <div id="carrito-panel" style="display: none;">
+    <div id="carrito"></div>
+    <button id="btn-comprar" onclick="mostrarFormularioCompra()" style="display: none;">Comprar</button>
+
+    <div id="formulario-compra" style="display: none; margin-top: 10px;">
+      <h3>Completar compra</h3>
+      <form onsubmit="enviarFormulario(event)">
+        <input type="text" id="nombre" placeholder="Nombre" required><br><br>
+        <input type="text" id="apellido" placeholder="Apellido" required><br><br>
+        <input type="text" id="direccion" placeholder="Dirección" required><br><br>
+        <input type="email" id="email" placeholder="Correo electrónico" required><br><br>
+        <input type="text" id="telefono" placeholder="Teléfono" required oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+
+        <button type="submit">Finalizar compra</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 🔧 Tu script modular con Firebase y lógica de tienda -->
+  <script type="module">
+    import { db } from './firebase-init.js';
+    import { collection, getDocs } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+    import { obtenerUsuarioVerificado } from './auth.js';
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const genero = urlParams.get("genero") || "hombre";
+
+      const cuerpo = document.getElementById("cuerpo");
+      const tituloGenero = document.getElementById("titulo-genero");
+      tituloGenero.textContent = genero === "hombre" ? "Ellos visten con código" : "Ellas brillan con estilo";
+      tituloGenero.classList.add("titulo-chispa");
+      cuerpo.classList.add(genero === "mujer" ? "fondo-mujer" : "fondo-hombre");
+
+      let productos = [];
+      let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+      const categorias = ["remeras", "pantalones", "camisas", "camperas", "zapatos_y_zapatillas"];
+      if (genero === "mujer") categorias.push("vestidos");
+
+      const contenedorCategorias = document.getElementById("categorias");
+      categorias.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.textContent = cat.replace(/_/g, " ").toUpperCase();
+        btn.onclick = () => filtrarPorCategoria(cat);
+        contenedorCategorias.appendChild(btn);
+      });
+
+      async function cargarProductosDesdeFirebase() {
+        const snapshot = await getDocs(collection(db, "productos"));
+        const data = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        productos = data.filter(p => p.genero.toLowerCase() === genero.toLowerCase());
+        //mostrarProductos(productos);
+        actualizarCarrito();
+      }
+
+      cargarProductosDesdeFirebase();
+
+      function mostrarProductos(lista) {
+        const contenedor = document.getElementById("productos");
+        const fondoOscuro = document.getElementById("fondo-oscuro");
+        contenedor.innerHTML = "";
+        fondoOscuro.style.display = lista.length > 0 ? "block" : "none";
+
+        lista.forEach(p => {
+          contenedor.innerHTML += `
+            <div class="producto">
+              <img src="${p.imagen}" alt="${p.nombre}">
+              <h3>${p.nombre}</h3>
+              <p>$${p.precio}</p>
+              <button onclick="agregarAlCarrito(${p.id})">Agregar</button>
+            </div>
+          `;
+        });
+      }
+
+      function filtrarPorCategoria(cat) {
+        const fondoOscuro = document.getElementById("fondo-oscuro");
+        const filtrados = productos.filter(p => p.categoria === cat);
+        mostrarProductos(filtrados);
+        fondoOscuro.style.display = filtrados.length > 0 ? "block" : "none";
+      }
+
+      function agregarAlCarrito(id) {
+        const prod = productos.find(p => p.id === id);
+        carrito.push(prod);
+        localStorage.setItem("carrito", JSON.stringify(carrito));
+        actualizarCarrito();
+      }
+
+      function eliminarDelCarrito(index) {
+        carrito.splice(index, 1);
+        localStorage.setItem("carrito", JSON.stringify(carrito));
+        actualizarCarrito();
+      }
+
+
+function actualizarCarrito() {
+  const contenedor = document.getElementById("carrito");
+  const contador = document.getElementById("contador-carrito");
+  const btnComprar = document.getElementById("btn-comprar");
+  const panel = document.getElementById("carrito-panel");
+
+  contenedor.innerHTML = "";
+
+  if (carrito.length === 0) {
+    panel.style.display = "block";
+    contenedor.innerHTML = `<p id="mensaje-vacio">🛒 Carrito vacío</p>`;
+    //btnComprar.style.display = "none"; solucion al boton sin cargar producto!
+    contador.textContent = `(0)`;
+    setTimeout(() => panel.style.display = "none", 1000);
+  } else {
+    let total = 0;
+    carrito.forEach((prod, index) => {
+      total += Number(prod.precio);
+      const div = document.createElement("div");
+      div.innerHTML = `
+        <img src="${prod.imagen}" alt="${prod.nombre}" style="width: 50px; height: 50px;">
+        ${prod.nombre} - $${prod.precio}
+        <button onclick="eliminarDelCarrito(${index})">Eliminar</button>
+      `;
+      contenedor.appendChild(div);
+    });
+        const totalDiv = document.createElement("div");
+        totalDiv.innerHTML = `<p style="font-weight: bold;">🧮 Total: $${total}</p>`;
+        contenedor.appendChild(totalDiv);
+      }
+    
+
+    contador.textContent = `(${carrito.length})`;
+
+    // ✅ Mostrar botón solo si el usuario está verificado
+    obtenerUsuarioVerificado((user) => {
+      if (btnComprar) {
+        if (user) {
+          btnComprar.style.display = "block";
+          btnComprar.disabled = false;
+          btnComprar.classList.add("glitch-acceso-ok");
+          setTimeout(() => btnComprar.classList.remove("glitch-acceso-ok"), 1200);
+        } else {
+          btnComprar.style.display = "none";
+        }
+      }
+    });
+
+    panel.style.display = "block";
+  }
+
+
+
+      function mostrarFormularioCompra() {
+        const form = document.getElementById("formulario-compra");
+        form.style.display = "block";
+        form.scrollIntoView({ behavior: "smooth" });
+      }
+
+      function enviarFormulario(event) {
+        event.preventDefault();
+        const nombre = document.getElementById("nombre").value.trim();
+        const apellido = document.getElementById("apellido").value.trim();
+        const direccion = document.getElementById("direccion").value.trim();
+        const email = document.getElementById("email").value.trim();
+
+        if (!nombre || !apellido || !direccion || !email) {
+          alert("Por favor, completá todos los campos.");
+          return;
+        }
+
+        alert(`¡Gracias por tu compra, ${nombre} ${apellido}!\nTe enviaremos la confirmación a: ${email}`);
+        event.target.reset();
+        document.getElementById("formulario-compra").style.display = "none";
+        carrito = [];
+        localStorage.removeItem("carrito");
+        actualizarCarrito();
+      }
+
+      function toggleCarrito() {
+        const panel = document.getElementById("carrito-panel");
+        panel.style.display = (panel.style.display === "none" || panel.style.display === "") ? "block" : "none";
+      }
+
+      // Exponer funciones al HTML
+      window.agregarAlCarrito = agregarAlCarrito;
+      window.eliminarDelCarrito = eliminarDelCarrito;
+      window.mostrarFormularioCompra = mostrarFormularioCompra;
+      window.enviarFormulario = enviarFormulario;
+      window.toggleCarrito = toggleCarrito;
+    });
+  </script>
+  <script type="module" src="./productos.js"></script>
+
+</body>
+</html>

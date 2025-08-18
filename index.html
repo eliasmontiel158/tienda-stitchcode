@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+  <html lang="es">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+      <title>Mi Tienda de ropa</title>
+      <link rel="stylesheet" href="styles.css" />
+      <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet" />
+      <link href="https://fonts.googleapis.com/css2?family=Monoton&display=swap" rel="stylesheet" />
+      <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+      <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+     <style>
+    #carrito-icono {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background-color: transparent;
+      border: none;
+      z-index: 999;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #carrito-icono img {
+      width: 30px;
+      height: 30px;
+    }
+
+    #contador-carrito {
+      margin-left: 6px;
+      font-weight: bold;
+      color: white;
+      background-color: red;
+      padding: 2px 6px;
+      border-radius: 50%;
+      font-size: 0.8rem;
+      box-shadow: 0 0 5px red;
+    }
+
+    #carrito-panel {
+      position: fixed;
+      top: 80px;
+      right: 20px;
+      width: 300px;
+      background-color: rgba(0,0,0,0.85);
+      border: 2px solid #00ffff;
+      border-radius: 8px;
+      padding: 10px;
+      z-index: 10;
+      color: white;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+  </style>
+    </head>
+
+  <body class="fondo-principal">
+    <div id="fondo-oscuro"></div>
+    <header style="text-align: center; padding: 20px;">
+      <h1 id="logo-stitchcode">StitchCode</h1>
+
+      <p id="lema-stitchcode">Tu tienda de moda inteligente</p>
+
+      <input type="text" id="busqueda" placeholder="Buscar productos..." />
+      
+      </header>
+    <div class="carrusel" id="carrusel-dinamico">
+    <div class="carrusel-slides" id="slides-dinamicos"></div>
+    </div>
+    <div id="registro-estado" style="
+      margin-bottom: 0.1px;
+      color: #0d0b74;
+      font-weight: bold;
+      font-family: 'Press Start 2P', cursive;
+      text-align: center;
+      font-size: 0.7rem;
+    "></div>
+    <div id="acceso-stitchcode" style="text-align: center; margin-top: 40px;">
+
+  <!--<div id="usuario-activo" style="margin-top: 20px; font-weight: bold;"></div>-->
+  <div id="usuario-activo" class="usuario-activo"></div>
+    
+
+
+
+  <div id="registro-estado" class="estado-sesion"></div>
+
+  <!-- Botones -->
+  <button onclick="mostrarFormulario('registro')" class="boton-acceso">Registrarse</button>
+  <button onclick="mostrarFormulario('login')" class="boton-acceso">Ingresar</button>
+  
+  <!-- Formulario de registro -->
+  <form id="form-registro" style="display: none; margin-top: 30px;">
+    <input type="text" id="usuario" placeholder="Nombre de usuario" required 
+    pattern="[a-zA-Z0-9_]{3,20}" title="3-20 caracteres: letras, números o guión bajo" /><br><br>
+    <input type="password" id="password" placeholder="Contraseña (6 dígitos)" required pattern="\d{6}" /><br><br>
+    <input type="password" id="confirmar-password" placeholder="Confirmar contraseña" required /><br><br>
+    <input type="email" id="email-registro" placeholder="Correo electrónico" required /><br><br>
+    <button type="submit">Registrarme</button>
+    
+  </form>
+
+  <!-- Formulario de login -->
+  <form id="form-login" style="display: none; margin-top: 30px;">
+    <input type="text" id="usuario-login" placeholder="Usuario" required /><br><br>
+    <input type="password" id="password-login" placeholder="Contraseña" required /><br><br>
+    <button type="submit">Ingresar</button>
+    <p id="login-estado"></p>
+  </form>
+</div>
+
+      <div id="botones-genero">
+        <button onclick="window.location.href='productos.html?genero=hombre'">Hombre</button>
+        <button onclick="window.location.href='productos.html?genero=mujer'">Mujer</button>
+      </div>
+      <div id="filtros-categorias"></div>
+      <main>
+        <div id="productos" class="grid"></div>
+        <div id="contenedor-carrito"></div>
+
+        <div id="carrito-icono" onclick="toggleCarrito()">
+        <img src="img/carritoicon.png" alt="carrito" style="width: 30px; height: 30px;" />
+        <span id="contador-carrito">(0)</span>
+      </div>
+
+<!--Contenedor flotante de todo el carrito -->
+  <div id="carrito-panel" style="display: none;">
+  <!--<h2>Carrito</h2>-->
+  <div id="carrito"></div>
+  <button id="btn-comprar" onclick="mostrarFormularioCompra()" style="display: none;">Comprar</button>
+  
+  <div id="formulario-compra" style="display: none; margin-top: 10px;">
+    <h3>Completar compra</h3>
+    <form onsubmit="enviarFormulario(event)">
+      <input type="text" id="nombre" placeholder="Nombre" required><br>
+      <input type="text" id="apellido" placeholder="Apellido" required><br>
+      <input type="text" id="direccion" placeholder="Dirección" required><br>
+      <input type="email" id="email" placeholder="Correo electrónico" required><br>
+      <input type="text" id="telefono" placeholder="Teléfono" required oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+
+      <button type="submit">Finalizar compra</button>
+    </form>
+  </div>
+</div>
+  </main>
+   <!--<script src="script.js"></script>-->
+  <!--<script src="formularioCompra.js"></script>-->
+  
+  <!--<script type="module" src="script.js"></script>-->
+  <script src="carrito.js"></script>
+  <script type="module" src="firebase-init.js"></script>
+  <script type="module" src="auth.js"></script>
+  <script type="module" src="script.js"></script>
+  <script src="ui-acceso.js"></script>
+</body>
+</html>

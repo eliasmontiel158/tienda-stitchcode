@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Productos mujeres</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    .producto { border: 1px solid #ccc; margin: 10px; padding: 10px; display: inline-block; width: 150px; text-align: center; }
+    #categorias button { margin: 5px; }
+    .producto img { max-width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+  <button onclick="window.location.href='index.html'">← Volver al inicio</button>
+  <h1>Productos para mujeres</h1>
+  <div id="categorias">
+    <button onclick="filtrarPorCategoria('remeras')">Remeras</button>
+    <button onclick="filtrarPorCategoria('pantalones')">Pantalones</button>
+    <button onclick="filtrarPorCategoria('camisas')">Camisas</button>
+    <button onclick="filtrarPorCategoria('vestidos')">vestidos</button>
+    <button onclick="filtrarPorCategoria('camperas')">Camperas</button>
+    <button onclick="filtrarPorCategoria('zapatos_y_zapatillas')">Zapatos y Zapatillas</button>
+  </div>
+  <div id="productos"></div>
+
+  <script>
+    let genero = "mujer";
+    let productos = [];
+
+    fetch("productos.json")
+      .then(res => res.json())
+      .then(data => {
+        productos = data.filter(p => p.genero === genero);
+        mostrarProductos(productos);
+      });
+
+    function filtrarPorCategoria(categoria) {
+      const filtrados = productos.filter(p => p.categoria === categoria);
+      mostrarProductos(filtrados);
+    }
+
+    function mostrarProductos(productos) {
+      const contenedor = document.getElementById("productos");
+      contenedor.innerHTML = "";
+
+      if (productos.length === 0) {
+        contenedor.innerHTML = "<p>No hay productos disponibles en esta categoría.</p>";
+        return;
+      }
+
+      productos.forEach(p => {
+        contenedor.innerHTML += `
+          <div class="producto">
+            <img src="${p.imagen}" alt="${p.nombre}">
+            <h3>${p.nombre}</h3>
+            <p>$${p.precio}</p>
+          </div>
+        `;
+      });
+    }
+  </script>
+</body>
+</html>

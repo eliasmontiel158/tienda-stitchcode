@@ -1,0 +1,471 @@
+[
+  {
+    "id": 1,
+    "nombre": "Camisas hombre 1",
+    "precio": 6000,
+    "imagen": "img/cam.hombre2.jpeg",
+    "genero": "hombre",
+    "categoria": "camisas"
+  },
+  {
+    "id": 2,
+    "nombre": "Camisas hombre 2",
+    "precio": 6000,
+    "imagen": "img/cam.hombre3.jpeg",
+    "genero": "hombre",
+    "categoria": "camisas"
+  },
+  {
+    "id": 3,
+    "nombre": "Camisas hombre 3",
+    "precio": 6000,
+    "imagen": "img/cam.hombre4.jpeg",
+    "genero": "hombre",
+    "categoria": "camisas"
+  },
+  {
+    "id": 4,
+    "nombre": "Camisas mujer 4",
+    "precio": 6000,
+    "imagen": "img/cam.mujer1.jpeg",
+    "genero": "mujer",
+    "categoria": "camisas"
+  },
+  {
+    "id": 5,
+    "nombre": "Camisas hombre 5",
+    "precio": 6000,
+    "imagen": "img/camisa.hombre1.jpeg",
+    "genero": "hombre",
+    "categoria": "camisas"
+  },
+  {
+    "id": 6,
+    "nombre": "Camperas mujer 6",
+    "precio": 12000,
+    "imagen": "img/camp.mujer1.jpeg",
+    "genero": "mujer",
+    "categoria": "camperas"
+  },
+  {
+    "id": 7,
+    "nombre": "Camperas mujer 7",
+    "precio": 12000,
+    "imagen": "img/camp.mujer2.jpeg",
+    "genero": "mujer",
+    "categoria": "camperas"
+  },
+  {
+    "id": 8,
+    "nombre": "Camperas mujer 8",
+    "precio": 12000,
+    "imagen": "img/camp.mujer3.jpeg",
+    "genero": "mujer",
+    "categoria": "camperas"
+  },
+  {
+    "id": 9,
+    "nombre": "Camperas mujer 9",
+    "precio": 12000,
+    "imagen": "img/camp.mujer4.jpeg",
+    "genero": "mujer",
+    "categoria": "camperas"
+  },
+  {
+    "id": 10,
+    "nombre": "Camperas hombre 10",
+    "precio": 12000,
+    "imagen": "img/camperas.jpeg",
+    "genero": "hombre",
+    "categoria": "camperas"
+  },
+  {
+    "id": 11,
+    "nombre": "Pantalones hombre 11",
+    "precio": 8500,
+    "imagen": "img/pant.hombre1.jpeg",
+    "genero": "hombre",
+    "categoria": "pantalones"
+  },
+  {
+    "id": 12,
+    "nombre": "Pantalones hombre 12",
+    "precio": 8500,
+    "imagen": "img/pant.hombre2.jpeg",
+    "genero": "hombre",
+    "categoria": "pantalones"
+  },
+  {
+    "id": 13,
+    "nombre": "Pantalones hombre 13",
+    "precio": 8500,
+    "imagen": "img/pant.hombre3.jpeg",
+    "genero": "hombre",
+    "categoria": "pantalones"
+  },
+  {
+    "id": 14,
+    "nombre": "Pantalones hombre 14",
+    "precio": 8500,
+    "imagen": "img/pant.hombre4.jpeg",
+    "genero": "hombre",
+    "categoria": "pantalones"
+  },
+  {
+    "id": 15,
+    "nombre": "Pantalones mujer 15",
+    "precio": 8500,
+    "imagen": "img/pant.mujer1.jpeg",
+    "genero": "mujer",
+    "categoria": "pantalones"
+  },
+  {
+    "id": 16,
+    "nombre": "Pantalones mujer 16",
+    "precio": 8500,
+    "imagen": "img/pant.mujer2.jpeg",
+    "genero": "mujer",
+    "categoria": "pantalones"
+  },
+  {
+    "id": 17,
+    "nombre": "Pantalones hombre 17",
+    "precio": 8500,
+    "imagen": "img/pantalones.jpg",
+    "genero": "hombre",
+    "categoria": "pantalones"
+  },
+  {
+    "id": 18,
+    "nombre": "Remeras hombre 18",
+    "precio": 4500,
+    "imagen": "img/rem.hombre1.jpeg",
+    "genero": "hombre",
+    "categoria": "remeras"
+  },
+  {
+    "id": 19,
+    "nombre": "Remeras hombre 19",
+    "precio": 4500,
+    "imagen": "img/rem.hombre2.jpeg",
+    "genero": "hombre",
+    "categoria": "remeras"
+  },
+  {
+    "id": 20,
+    "nombre": "Remeras hombre 20",
+    "precio": 4500,
+    "imagen": "img/rem.hombre3.jpeg",
+    "genero": "hombre",
+    "categoria": "remeras"
+  },
+  {
+    "id": 21,
+    "nombre": "Remeras hombre 21",
+    "precio": 4500,
+    "imagen": "img/rem.hombre5.jpeg",
+    "genero": "hombre",
+    "categoria": "remeras"
+  },
+  {
+    "id": 22,
+    "nombre": "Remeras hombre 22",
+    "precio": 4500,
+    "imagen": "img/rem.hombre6.jpeg",
+    "genero": "hombre",
+    "categoria": "remeras"
+  },
+  {
+    "id": 23,
+    "nombre": "Remeras hombre 23",
+    "precio": 4500,
+    "imagen": "img/rem.hombre7.jpeg",
+    "genero": "hombre",
+    "categoria": "remeras"
+  },
+  {
+    "id": 24,
+    "nombre": "Remeras mujer 24",
+    "precio": 4500,
+    "imagen": "img/rem.mujer1.jpeg",
+    "genero": "mujer",
+    "categoria": "remeras"
+  },
+  {
+    "id": 25,
+    "nombre": "Remeras mujer 25",
+    "precio": 4500,
+    "imagen": "img/rem.mujer2.jpeg",
+    "genero": "mujer",
+    "categoria": "remeras"
+  },
+  {
+    "id": 26,
+    "nombre": "Remeras mujer 26",
+    "precio": 4500,
+    "imagen": "img/rem.mujer3.jpeg",
+    "genero": "mujer",
+    "categoria": "remeras"
+  },
+  {
+    "id": 27,
+    "nombre": "Remeras mujer 27",
+    "precio": 4500,
+    "imagen": "img/rem.mujer4.jpeg",
+    "genero": "mujer",
+    "categoria": "remeras"
+  },
+  {
+    "id": 28,
+    "nombre": "Remeras mujer 28",
+    "precio": 4500,
+    "imagen": "img/rem.mujer5.jpeg",
+    "genero": "mujer",
+    "categoria": "remeras"
+  },
+  {
+    "id": 29,
+    "nombre": "Remeras mujer 29",
+    "precio": 4500,
+    "imagen": "img/rem.mujer6.jpeg",
+    "genero": "mujer",
+    "categoria": "remeras"
+  },
+  {
+    "id": 30,
+    "nombre": "Remeras hombre 30",
+    "precio": 4500,
+    "imagen": "img/remeras.jpeg",
+    "genero": "hombre",
+    "categoria": "remeras"
+  },
+  {
+    "id": 31,
+    "nombre": "Zapatos y zapatillas hombre 31",
+    "precio": 9500,
+    "imagen": "img/zap.hombre1.jpeg",
+    "genero": "hombre",
+    "categoria": "zapatos_y_zapatillas"
+  },
+  {
+    "id": 32,
+    "nombre": "Zapatos y zapatillas hombre 32",
+    "precio": 9500,
+    "imagen": "img/zap.hombre2.jpeg",
+    "genero": "hombre",
+    "categoria": "zapatos_y_zapatillas"
+  },
+  {
+    "id": 33,
+    "nombre": "Zapatos y zapatillas hombre 33",
+    "precio": 9500,
+    "imagen": "img/zap.hombre3.jpeg",
+    "genero": "hombre",
+    "categoria": "zapatos_y_zapatillas"
+  },
+  {
+    "id": 34,
+    "nombre": "Zapatos y zapatillas hombre 34",
+    "precio": 9500,
+    "imagen": "img/zap.hombre4.jpeg",
+    "genero": "hombre",
+    "categoria": "zapatos_y_zapatillas"
+  },
+  {
+    "id": 35,
+    "nombre": "Zapatos y zapatillas hombre 35",
+    "precio": 9500,
+    "imagen": "img/zap.hombre5.jpeg",
+    "genero": "hombre",
+    "categoria": "zapatos_y_zapatillas"
+  },
+  {
+    "id": 36,
+    "nombre": "Zapatos y zapatillas hombre 36",
+    "precio": 9500,
+    "imagen": "img/zap.hombre6.jpeg",
+    "genero": "hombre",
+    "categoria": "zapatos_y_zapatillas"
+  },
+  {
+    "id": 37,
+    "nombre": "Zapatos y zapatillas hombre 37",
+    "precio": 9500,
+    "imagen": "img/zap.hombre7.jpeg",
+    "genero": "hombre",
+    "categoria": "zapatos_y_zapatillas"
+  },
+  {
+    "id": 38,
+    "nombre": "Zapatos y zapatillas hombre 38",
+    "precio": 9500,
+    "imagen": "img/zap.hombre8.jpeg",
+    "genero": "hombre",
+    "categoria": "zapatos_y_zapatillas"
+  },
+  {
+    "id": 39,
+    "nombre": "Zapatos y zapatillas hombre 39",
+    "precio": 9500,
+    "imagen": "img/zap.hombre9.jpeg",
+    "genero": "hombre",
+    "categoria": "zapatos_y_zapatillas"
+  },
+  {
+    "id": 40,
+    "nombre": "Zapatos y zapatillas hombre 40",
+    "precio": 9500,
+    "imagen": "img/zap.hombre10.jpeg",
+    "genero": "hombre",
+    "categoria": "zapatos_y_zapatillas"
+  },
+  {
+    "id": 41,
+    "nombre": "Zapatos y zapatillas mujer 41",
+    "precio": 9500,
+    "imagen": "img/zap.mujer1.jpeg",
+    "genero": "mujer",
+    "categoria": "zapatos_y_zapatillas"
+  },
+  {
+    "id": 42,
+    "nombre": "Zapatos y zapatillas mujer 42",
+    "precio": 9500,
+    "imagen": "img/zap.mujer2.jpeg",
+    "genero": "mujer",
+    "categoria": "zapatos_y_zapatillas"
+  },
+  {
+    "id": 43,
+    "nombre": "Zapatos y zapatillas mujer 43",
+    "precio": 9500,
+    "imagen": "img/zap.mujer3.jpeg",
+    "genero": "mujer",
+    "categoria": "zapatos_y_zapatillas"
+  },
+  {
+    "id": 44,
+    "nombre": "Zapatos y zapatillas mujer 44",
+    "precio": 9500,
+    "imagen": "img/zap.mujer4.jpeg",
+    "genero": "mujer",
+    "categoria": "zapatos_y_zapatillas"
+  },
+  {
+    "id": 45,
+    "nombre": "Zapatos y zapatillas mujer 45",
+    "precio": 9500,
+    "imagen": "img/zap.mujer5.jpeg",
+    "genero": "mujer",
+    "categoria": "zapatos_y_zapatillas"
+  },
+  {
+    "id": 46,
+    "nombre": "Zapatos y zapatillas mujer 46",
+    "precio": 9500,
+    "imagen": "img/zap.mujer6.jpeg",
+    "genero": "mujer",
+    "categoria": "zapatos_y_zapatillas"
+  },
+  {
+    "id": 47,
+    "nombre": "Zapatos y zapatillas mujer 47",
+    "precio": 9500,
+    "imagen": "img/zap.mujer7.jpeg",
+    "genero": "mujer",
+    "categoria": "zapatos_y_zapatillas"
+  },
+  {
+    "id": 48,
+    "nombre": "Zapatos y zapatillas mujer 48",
+    "precio": 9500,
+    "imagen": "img/zap.mujer8.jpeg",
+    "genero": "mujer",
+    "categoria": "zapatos_y_zapatillas"
+  },
+  {
+    "id": 49,
+    "nombre": "Zapatos y zapatillas mujer 49",
+    "precio": 9500,
+    "imagen": "img/zap.mujer9.jpeg",
+    "genero": "mujer",
+    "categoria": "zapatos_y_zapatillas"
+  },
+  {
+    "id": 50,
+    "nombre": "Zapatos y zapatillas mujer 50",
+    "precio": 9500,
+    "imagen": "img/zap.mujer10.jpeg",
+    "genero": "mujer",
+    "categoria": "zapatos_y_zapatillas"
+  },
+  {
+    "id": 51,
+    "nombre": "Zapatos y zapatillas mujer 51",
+    "precio": 9500,
+    "imagen": "img/zap.mujer11.jpeg",
+    "genero": "mujer",
+    "categoria": "zapatos_y_zapatillas"
+  },
+  {
+    "id": 52,
+    "nombre": "Zapatos y zapatillas mujer 52",
+    "precio": 9500,
+    "imagen": "img/zap.mujer12.jpeg",
+    "genero": "mujer",
+    "categoria": "zapatos_y_zapatillas"
+  },
+
+  {
+    "id": 53,
+    "nombre": "vestido mujer53",
+    "precio": 9500,
+    "imagen": "img/vestido.mujer1.jpg",
+    "genero": "mujer",
+    "categoria": "vestidos"
+  },
+
+ {
+    "id": 54,
+    "nombre": "vestido mujer54",
+    "precio": 9500,
+    "imagen": "img/vestido.mujer2.jpg",
+    "genero": "mujer",
+    "categoria": "vestidos"
+  },
+ {
+    "id": 55,
+    "nombre": "vestido mujer55",
+    "precio": 9500,
+    "imagen": "img/vestido.mujer3.jpg",
+    "genero": "mujer",
+    "categoria": "vestidos"
+  },
+
+ {
+    "id": 56,
+    "nombre": "vestido mujer56",
+    "precio": 9500,
+    "imagen": "img/vestido.mujer4.jpg",
+    "genero": "mujer",
+    "categoria": "vestidos"
+  },
+
+ {
+    "id": 57,
+    "nombre": "vestido mujer57",
+    "precio": 9500,
+    "imagen": "img/vestido.mujer5.jpg",
+    "genero": "mujer",
+    "categoria": "vestidos"
+  },
+ {
+    "id": 58,
+    "nombre": "vestido mujer58",
+    "precio": 9500,
+    "imagen": "img/vestido.mujer6.jpg",
+    "genero": "mujer",
+    "categoria": "vestidos"
+  }
+
+]
